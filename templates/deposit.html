@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit - SmartBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include 'flash_messages.html' %}
+    <div class="action-shell">
+        <div class="action-card" data-aos="fade-up">
+            <h2>Deposit Funds</h2>
+            <p>Enter the amount to add to your account.</p>
+            <p class="balance-display">Current Balance: <strong>${{ '%.2f' % balance }}</strong></p>
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="form-group">
+                    {{ form.amount.label }}
+                    {{ form.amount(class_='form-control') }}
+                </div>
+                <div class="form-actions">
+                    {{ form.submit(class_='button button-primary') }}
+                </div>
+            </form>
+            <a href="{{ url_for('dashboard') }}" class="link-button">Back to Dashboard</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 700, once: true });</script>
+</body>
+</html>

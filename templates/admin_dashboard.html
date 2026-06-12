@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SmartBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include 'flash_messages.html' %}
+    <div class="admin-shell">
+        <header class="dashboard-header glass-card">
+            <div>
+                <h1>Admin Panel</h1>
+                <p>Manage users, accounts, and transactions securely.</p>
+            </div>
+            <div class="header-actions">
+                <a href="{{ url_for('dashboard') }}" class="button button-secondary">User Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="button button-danger">Logout</a>
+            </div>
+        </header>
+
+        <section class="admin-grid">
+            <div class="admin-card glass-card" data-aos="fade-up">
+                <h3>Accounts</h3>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Email</th><th>Account</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.full_name }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.account_number }}</td>
+                            <td>{{ 'Active' if user.active else 'Frozen' }}</td>
+                            <td>
+                                <a href="{{ url_for('admin_freeze', user_id=user.id) }}" class="button button-secondary">Freeze</a>
+                                <a href="{{ url_for('admin_activate', user_id=user.id) }}" class="button button-secondary">Activate</a>
+                                <a href="{{ url_for('admin_delete', user_id=user.id) }}" class="button button-danger">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="admin-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                <h3>All Transactions</h3>
+                <div class="transaction-table">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Type</th><th>Amount</th><th>Date</th><th>Sender</th><th>Receiver</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for txn in transactions[:10] %}
+                            <tr>
+                                <td>{{ txn.transaction_id }}</td>
+                                <td>{{ txn.type }}</td>
+                                <td>${{ '%.2f' % txn.amount }}</td>
+                                <td>{{ txn.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>{{ txn.sender_account }}</td>
+                                <td>{{ txn.receiver_account }}</td>
+                                <td>{{ txn.status }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 700, once: true });</script>
+</body>
+</html>

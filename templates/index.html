@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Banking Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"/>
+</head>
+<body>
+    {% include 'flash_messages.html' %}
+    <div class="page-shell home-shell">
+        <nav class="navbar glass-card">
+            <a class="brand" href="{{ url_for('index') }}">SmartBank</a>
+            <div class="nav-links">
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="button button-primary">Register</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content" data-aos="fade-right">
+                <span class="eyebrow">Premium Banking</span>
+                <h1>Manage your money smarter with SmartBank.</h1>
+                <p>Deposit, withdraw, transfer, and track everything in one modern banking dashboard with security and style.</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('register') }}" class="button button-primary">Open Account</a>
+                    <a href="{{ url_for('dashboard') }}" class="button button-secondary">Explore Dashboard</a>
+                </div>
+            </div>
+            <div class="hero-visual" data-aos="fade-left">
+                <div class="glass-panel">
+                    <div class="card-stats">
+                        <span>Balance</span>
+                        <h2>$12,580.23</h2>
+                    </div>
+                    <div class="mini-cards">
+                        <div><span>Deposits</span><strong>$10,200</strong></div>
+                        <div><span>Transfers</span><strong>$2,450</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script>AOS.init({ duration: 800, once: true });</script>
+</body>
+</html>

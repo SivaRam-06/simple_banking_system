@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - SmartBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include 'flash_messages.html' %}
+    <div class="transactions-shell">
+        <div class="transactions-card glass-card" data-aos="fade-up">
+            <div class="panel-header">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>Search, filter, and review your transaction activity.</p>
+                </div>
+                <form method="GET" class="search-form">
+                    <input name="query" type="text" placeholder="Search by type or account" value="{{ query }}">
+                    <button type="submit" class="button button-secondary">Search</button>
+                </form>
+            </div>
+            <div class="transaction-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Sender</th>
+                            <th>Receiver</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for txn in transactions %}
+                        <tr>
+                            <td>{{ txn.transaction_id }}</td>
+                            <td>{{ txn.type }}</td>
+                            <td>${{ '%.2f' % txn.amount }}</td>
+                            <td>{{ txn.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ txn.sender_account }}</td>
+                            <td>{{ txn.receiver_account }}</td>
+                            <td>{{ txn.status }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="empty-state">No transactions found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-actions">
+                <a href="{{ url_for('export_csv') }}" class="button button-secondary">Export CSV</a>
+                <a href="{{ url_for('export_pdf') }}" class="button button-secondary">Export PDF</a>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="link-button">Back to Dashboard</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 700, once: true });</script>
+</body>
+</html>
